@@ -1,12 +1,12 @@
 /*
- * Animated Appliance Card – animowana karta AGD (pralki, suszarki, zmywarki, lodówki, piekarniki, piece gazowe) dla Home Assistant
+ * Animated Appliance Card – animowana karta AGD (pralki, suszarki, zmywarki, lodówki, piekarniki, piece gazowe, drukarki) dla Home Assistant
  * https://github.com/Webdroonix/ha-animated-appliance-card  (MIT)
  *
  * Rysunki są generowane w przeglądarce (SVG + SMIL): typ urządzenia (od przodu / od góry EU / od góry US),
  * styl (kolory i układ typowe dla marek – bez logo) i etap (pranie, para, płukanie, wirowanie, suszenie...).
  * Obrazek zmienia się tylko przy zmianie etapu, więc animacja nie zaczyna się od nowa przy każdej aktualizacji.
  */
-const ALC_VERSION = "3.6.3";
+const ALC_VERSION = "3.7.0";
 
 /* ============================== TEKSTY ============================== */
 const ALC_T = {
@@ -37,6 +37,14 @@ const ALC_T = {
     cleaning: "Sprząta", returning: "Wraca do bazy", docked: "W bazie", charging: "Ładuje się", v_idle: "Czeka",
     fan_l: "nawiew", swing_on: "klapka w ruchu", outdoor: "na zewnątrz", compressor: "sprężarka", battery: "bateria", mop: "mopuje", cleaned: "posprzątane", v_hint: "Gotowa do sprzątania",
     d_ch: "CO", d_dhw: "CWU", d_frost: "MRÓZ", modulation: "moc", supply: "zasilanie", hot_water: "woda", pump_on: "pompa pracuje",
+    printer: "Drukarka", printing: "Drukuje", scanning: "Skanuje", copying: "Kopiuje", warmup: "Przygotowuje się", sleep: "Uśpiona",
+    jam: "Zacięcie papieru", no_paper: "Brak papieru", no_ink: "Brak atramentu", no_toner: "Brak tonera", cover: "Otwarta pokrywa",
+    d_p_idle: "GOTOWA", d_printing: "DRUK", d_scanning: "SKAN", d_copying: "KOPIA", d_warmup: "CZEKAJ", d_jam: "ZACIĘCIE",
+    d_no_paper: "PAPIER", d_no_ink: "ATRAMENT", d_no_toner: "TONER", d_cover: "POKRYWA",
+    p_hint: "Gotowa do drukowania", hint_paper: "Włóż papier do podajnika 📄", hint_jam: "Wyjmij zacięty papier", hint_ink: "Dolej atramentu 🖋",
+    hint_toner: "Wymień toner", hint_low_ink: "Kończy się atrament – warto kupić zapas", hint_low_toner: "Kończy się toner – warto kupić zapas",
+    hint_cover: "Zamknij pokrywę", hint_sleep: "Obudzi się sama, gdy coś wyślesz do druku",
+    pages: "stron", low_ink: "mało atramentu", low_toner: "mało tonera", low_paper: "mało papieru", output_full: "pełna taca wyjściowa", maint: "potrzebna konserwacja",
   },
   en: {
     washer: "Washer", dryer: "Dryer",
@@ -65,6 +73,14 @@ const ALC_T = {
     cleaning: "Cleaning", returning: "Returning to dock", docked: "Docked", charging: "Charging", v_idle: "Idle",
     fan_l: "fan", swing_on: "swing", outdoor: "outside", compressor: "compressor", battery: "battery", mop: "mopping", cleaned: "cleaned", v_hint: "Ready to clean",
     d_ch: "HEAT", d_dhw: "DHW", d_frost: "FROST", modulation: "power", supply: "flow", hot_water: "water", pump_on: "pump running",
+    printer: "Printer", printing: "Printing", scanning: "Scanning", copying: "Copying", warmup: "Warming up", sleep: "Sleeping",
+    jam: "Paper jam", no_paper: "Out of paper", no_ink: "Out of ink", no_toner: "Out of toner", cover: "Cover open",
+    d_p_idle: "READY", d_printing: "PRINT", d_scanning: "SCAN", d_copying: "COPY", d_warmup: "WAIT", d_jam: "JAM",
+    d_no_paper: "PAPER", d_no_ink: "INK", d_no_toner: "TONER", d_cover: "COVER",
+    p_hint: "Ready to print", hint_paper: "Load paper into the tray 📄", hint_jam: "Remove the jammed paper", hint_ink: "Refill the ink 🖋",
+    hint_toner: "Replace the toner", hint_low_ink: "Ink is running low – time to stock up", hint_low_toner: "Toner is running low – time to stock up",
+    hint_cover: "Close the cover", hint_sleep: "Wakes up by itself when you print",
+    pages: "pages", low_ink: "low ink", low_toner: "low toner", low_paper: "low paper", output_full: "output tray full", maint: "maintenance due",
   },
   de: {
     washer: "Waschmaschine", dryer: "Trockner",
@@ -85,6 +101,14 @@ const ALC_T = {
     cleaning: "Reinigt", returning: "Fährt zur Station", docked: "In der Station", charging: "Lädt", v_idle: "Bereit",
     fan_l: "Lüfter", swing_on: "Swing", outdoor: "außen", compressor: "Verdichter", battery: "Akku", mop: "wischt", cleaned: "gereinigt", v_hint: "Bereit zum Reinigen",
     d_ch: "HEIZEN", d_dhw: "WW", d_frost: "FROST", modulation: "Leistung", supply: "Vorlauf", hot_water: "Wasser", pump_on: "Pumpe läuft",
+    printer: "Drucker", printing: "Druckt", scanning: "Scannt", copying: "Kopiert", warmup: "Wärmt auf", sleep: "Ruhemodus",
+    jam: "Papierstau", no_paper: "Kein Papier", no_ink: "Keine Tinte", no_toner: "Kein Toner", cover: "Abdeckung offen",
+    d_p_idle: "BEREIT", d_printing: "DRUCK", d_scanning: "SCAN", d_copying: "KOPIE", d_warmup: "WARTEN", d_jam: "STAU",
+    d_no_paper: "PAPIER", d_no_ink: "TINTE", d_no_toner: "TONER", d_cover: "OFFEN",
+    p_hint: "Bereit zum Drucken", hint_paper: "Papier einlegen 📄", hint_jam: "Gestautes Papier entfernen", hint_ink: "Tinte nachfüllen 🖋",
+    hint_toner: "Toner wechseln", hint_low_ink: "Tinte wird knapp", hint_low_toner: "Toner wird knapp",
+    hint_cover: "Abdeckung schließen", hint_sleep: "Wacht beim Drucken von selbst auf",
+    pages: "Seiten", low_ink: "wenig Tinte", low_toner: "wenig Toner", low_paper: "wenig Papier", output_full: "Ausgabefach voll", maint: "Wartung fällig",
   },
 };
 
@@ -96,6 +120,8 @@ const ALC_ACCENT = {
   alarm: "#e57373", fridge_door: "#ff7043", ch: "#ff7043", dhw: "#ffab40", frost: "#81d4fa", defrost: "#b3e5fc",
   ac_cool: "#4fc3f7", ac_heat: "#ff8a65", ac_dry: "#80deea", ac_fan: "#b0bec5", ac_idle: "#81c784",
   cleaning: "#4fc3f7", returning: "#ffb74d", docked: "#81c784", charging: "#81c784",
+  printing: "#64b5f6", scanning: "#80deea", copying: "#b388ff", warmup: "#ffb74d", sleep: "#90a4ae", jam: "#e57373", no_paper: "#ffb300",
+  no_ink: "#ff7043", cover: "#ffb300",
 };
 
 /* ============================== STYLE (kolory/układ typowe dla marek, bez logo) ============================== */
@@ -154,6 +180,10 @@ ALC_STYLES.roborock = { ..._W, body: "#f2f4f6", body2: "#c9d0d5", ring: "#37474f
 ALC_STYLES.dreame = { ..._W, body: "#3b4045", body2: "#1d2125", panel: "#4a5056", line: "#7b838a", ring: "#9aa2a8", dial: "#5f676f" };
 ALC_STYLES.samsung_black = { ...ALC_STYLES.black, ring: "#15181a", ring2: "#7c858c", dialCenter: "#15181a" };
 ALC_STYLES.lg_black = { ...ALC_STYLES.black, body: "#2f3337", ring: "#0f1113", ring2: "#9aa2a8", dialCenter: "#0f1113" };
+ALC_STYLES.brother = { ...ALC_STYLES.black, body: "#34393e", body2: "#1b1f22", panel: "#2b3034", strip: "#23272b" };
+ALC_STYLES.epson = { ...ALC_STYLES.black, body: "#2c3034", body2: "#141618", panel: "#3a3f44", strip: "#1d2023" };
+ALC_STYLES.hp = { ..._W, body: "#f4f6f7", body2: "#cfd6da", panel: "#e7ebed", strip: "#dfe4e7", disp: "#11181c" };
+ALC_STYLES.canon = { ...ALC_STYLES.black, body: "#26292c", body2: "#0e1011", panel: "#33373b", strip: "#1a1c1e", chrome: true };
 const ALC_DEFAULT_MODEL = { maytag: "top_us", whirlpool_us: "top_us", ge: "top_us" };
 
 /* ============================== POMOCNICZE SVG ============================== */
@@ -521,6 +551,7 @@ function alcDraw({ dev, model, style, stage, label, accent, vmax, steam, impelle
   if (dev === "ac") return acSvg(s, model, stage, label, accent, extra);
   if (dev === "vacuum") return vacuumSvg(s, model, stage, label, accent, extra);
   if (dev === "boiler") return boilerSvg(s, model, stage, label, accent, extra);
+  if (dev === "printer") return printerSvg(s, model, stage, label, accent, extra);
   if (dev === "oven") return ovenSvg(s, model, stage === "oven_cool" ? "cool" : stage, label, accent, extra);
   if (dev === "washer" && (model === "top_us" || model === "top_eu")) {
     const kind = model === "top_us" ? "us" : "eu";
@@ -960,6 +991,124 @@ function vacuumSvg(s, model, stage, label, accent, o) {
     `<text x="167" y="242" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="${s.line}">${Math.round(bat)}%</text>`;
   return wrapSvg(grads(s) + APP_DEFS, b);
 }
+/* ============================== DRUKARKA (urządzenie wielofunkcyjne: drukarka + skaner) ============================== */
+// model: inktank (zbiorniki z przodu), inkjet (wkłady), laser (toner)
+// o: { ink:[k,c,m,y] 0..1 | null, lowInk, noInk }
+const INK_COL = ["#263238", "#00acc1", "#d81b60", "#fdd835"];
+function printerSvg(s, model, stage, label, accent, o) {
+  const laser = model === "laser", tanks = model === "inktank";
+  const run = ["printing", "copying"].includes(stage), scan = ["scanning", "copying"].includes(stage);
+  const bad = ["jam", "no_paper", "no_ink", "cover", "error"].includes(stage);
+  const blink = (d = "1s") => `<animate attributeName="opacity" values="1;.25;1" dur="${d}" repeatCount="indefinite"/>`;
+  let b = "";
+  // ---- skaner / pokrywa ----
+  if (stage === "cover") {
+    b += `<path d="M44 58 H156 L178 86 H22Z" fill="#607d8b"/><path d="M50 61 H150 L168 83 H32Z" fill="#b0bec5"/><path d="M50 61 H150 L168 83 H32Z" fill="url(#glassSheen)"/>` +
+      `<path d="M44 58 H156 L162 24 H38Z" fill="${s.panel}" stroke="${s.line}" stroke-width=".8"/><path d="M50 54 H150 L154 30 H46Z" fill="#eceff1" opacity=".9"/>` +
+      `<path d="M44 58 H156" stroke="#ffb300" stroke-width="2.5">${blink()}</path>`;
+  } else {
+    b += `<path d="M44 58 H156 L178 86 H22Z" fill="${s.panel}" stroke="${s.line}" stroke-width=".8"/><path d="M52 62 H148 L166 82 H34Z" fill="none" stroke="${s.line}" stroke-opacity=".6"/>` +
+      `<rect x="86" y="58" width="28" height="3" rx="1.5" fill="${s.line}" opacity=".7"/>`;
+    if (scan) b += `<clipPath id="lid"><path d="M44 58 H156 L178 86 H22Z"/></clipPath><g clip-path="url(#lid)">` +
+      `<rect x="18" y="78" width="164" height="13" fill="#80deea" opacity=".28"><animate attributeName="y" values="78;52;78" dur="3s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/></rect>` +
+      `<rect x="18" y="83" width="164" height="3" fill="#e0f7fa" opacity=".95"><animate attributeName="y" values="83;57;83" dur="3s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/></rect></g>` +
+      `<path d="M22 86 H178" stroke="#e0f7fa" stroke-width="2"><animate attributeName="opacity" values=".15;.9;.15" dur="1.5s" repeatCount="indefinite"/></path>`;
+  }
+  // ---- korpus ----
+  b += `<path d="M22 86 H178 V183 a7 7 0 0 1 -7 7 H29 a7 7 0 0 1 -7 -7Z" fill="url(#body)" stroke="${s.line}" stroke-width=".8"/>` +
+    `<rect x="22.4" y="86.4" width="155.2" height="21" fill="${s.strip || s.panel}"/><path d="M22 107.5 H178" stroke="${s.line}" stroke-width=".8"/>`;
+  // panel: wyświetlacz, przyciski, zasilanie
+  b += `<rect x="30" y="90" width="54" height="14" rx="2.5" fill="${s.disp}"/>` + dispText(57, 100.5, label, accent, 48) +
+    [92, 102, 112, 122].map((x) => `<rect x="${x}" y="94" width="7" height="6" rx="1.6" fill="${s.dial}" stroke="${s.dialEdge}" stroke-width=".6"/>`).join("") +
+    `<circle cx="166" cy="97" r="5" fill="${s.dial}" stroke="${s.dialEdge}" stroke-width=".8"/><path d="M166 94 v3 M163.6 95.4 a3.2 3.2 0 1 0 4.8 0" stroke="${s.dialEdge}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  if (stage !== "off") {
+    const led = bad ? "#ff6d00" : "#66bb6a";
+    const anim = bad ? blink(".7s") : stage === "sleep" ? `<animate attributeName="opacity" values=".15;.8;.15" dur="4s" repeatCount="indefinite"/>`
+      : run || scan || stage === "warmup" ? blink(".9s") : "";
+    b += `<circle cx="152" cy="97" r="2.2" fill="${led}">${anim}</circle>`;
+  }
+  // okienko z głowicą (atrament) albo utrwalacz (laser)
+  if (laser) {
+    b += `<rect x="32" y="112" width="92" height="12" rx="3" fill="#15191c"/><rect x="36" y="116" width="84" height="4" rx="2" fill="#3e2723"/>`;
+    if (run || stage === "warmup") b += `<rect x="36" y="116" width="84" height="4" rx="2" fill="#ff9100"><animate attributeName="opacity" values=".35;1;.35" dur="${stage === "warmup" ? "2.4s" : "1.2s"}" repeatCount="indefinite"/></rect>`;
+  } else {
+    b += `<rect x="32" y="112" width="92" height="13" rx="3" fill="#15191c"/><path d="M35 118.5 H121" stroke="#455a64" stroke-width="1.5"/>`;
+    const head = `<rect x="0" y="-5" width="16" height="10" rx="2" fill="#cfd8dc"/>` + INK_COL.map((c, i) => `<rect x="${f1(2 + i * 3.3)}" y="-3" width="2.6" height="5.5" rx=".8" fill="${c}"/>`).join("");
+    const mv = run ? `<animateTransform attributeName="transform" type="translate" values="36 118.5;106 118.5;36 118.5" dur="1.1s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/>`
+      : stage === "warmup" ? `<animateTransform attributeName="transform" type="translate" values="106 118.5;70 118.5;106 118.5" dur="3s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/>` : "";
+    b += `<g transform="translate(106 118.5)">${mv}${head}</g>`;
+  }
+  // wylot papieru + taca
+  b += `<rect x="36" y="128" width="88" height="48" rx="4" fill="#000" opacity=".2"/><rect x="40" y="129" width="80" height="4" rx="2" fill="#0b0d0f"/>`;
+  // kaseta z papierem
+  const cassette = stage === "no_paper" ? 4 : 0;
+  b += `<g transform="translate(0 ${cassette})"><rect x="30" y="178" width="100" height="10" rx="2" fill="${s.body2}" stroke="${stage === "no_paper" ? "#ffb300" : s.line}" stroke-width="${stage === "no_paper" ? 1.6 : 0.6}">${stage === "no_paper" ? blink() : ""}</rect>` +
+    `<rect x="70" y="181" width="20" height="3" rx="1.5" fill="${s.handle}"/></g>`;
+  // zadrukowana kartka
+  const lines = `<path d="M52 136 H98" stroke="#455a64" stroke-width="2.2"/><path d="M52 141 H108 M52 145 H96" stroke="#90a4ae" stroke-width="1.3"/>` +
+    `<rect x="52" y="149" width="22" height="13" rx="1.5" fill="url(#pimg)"/><circle cx="68" cy="152.5" r="2.2" fill="#fff59d"/><path d="M52 162 l7 -6 l5 4 l4 -3 l6 5z" fill="#2e7d32" opacity=".75"/>` +
+    `<path d="M78 151 H110 M78 155 H108 M78 159 H102 M50 166 H112 M50 170 H100" stroke="#90a4ae" stroke-width="1.3"/>`;
+  if (run) {
+    const T = 4.2, d0 = "M46 131 H114 L114 131 H46Z", d1 = "M46 131 H114 L120 173 H40Z";
+    const grow = `<animate attributeName="d" values="${d0};${d1};${d1};${d1}" keyTimes="0;.72;.9;1" dur="${T}s" repeatCount="indefinite"/>`;
+    // każda linijka pojawia się, gdy kartka do niej dojedzie
+    const at = (y, el) => { const k = Math.min(0.7, Math.max(0.02, ((y - 131) / 42) * 0.72)).toFixed(3);
+      return `<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${k};${(+k + 0.01).toFixed(3)};1" dur="${T}s" repeatCount="indefinite"/>${el}</g>`; };
+    const pl = at(137, `<path d="M52 136 H98" stroke="#455a64" stroke-width="2.2"/>`) + at(142, `<path d="M52 141 H108" stroke="#90a4ae" stroke-width="1.3"/>`) +
+      at(146, `<path d="M52 145 H96" stroke="#90a4ae" stroke-width="1.3"/>`) +
+      at(156, `<rect x="52" y="149" width="22" height="13" rx="1.5" fill="url(#pimg)"/><circle cx="68" cy="152.5" r="2.2" fill="#fff59d"/><path d="M52 162 l7 -6 l5 4 l4 -3 l6 5z" fill="#2e7d32" opacity=".75"/><path d="M78 151 H110 M78 155 H108 M78 159 H102" stroke="#90a4ae" stroke-width="1.3"/>`) +
+      at(166, `<path d="M50 166 H112" stroke="#90a4ae" stroke-width="1.3"/>`) + at(170, `<path d="M50 170 H100" stroke="#90a4ae" stroke-width="1.3"/>`);
+    b += `<g><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;.72;.9;1" dur="${T}s" repeatCount="indefinite"/>` +
+      `<path d="${d0}" fill="#fafafa" stroke="#cfd8dc" stroke-width=".6">${grow}</path>${pl}</g>`;
+  } else if (stage === "jam") {
+    b += `<path d="M46 131 H114 L116 146 L108 141 L101 150 L93 142 L85 151 L77 142 L69 150 L61 141 L53 149 L44 144Z" fill="#fafafa" stroke="#e57373" stroke-width="1.2"/>` +
+      `<path d="M52 136 H98 M52 140 H106" stroke="#90a4ae" stroke-width="1.3"/>` +
+      `<g transform="translate(80 162) scale(.7) translate(-100 -140)">${errIco}</g>`;
+  } else if (stage === "no_paper") {
+    b += `<g>${blink()}<rect x="71" y="138" width="18" height="23" rx="2" fill="none" stroke="#ffb300" stroke-width="2" stroke-dasharray="3 2"/>` +
+      `<path d="M75 145 h10 M75 149 h10 M75 153 h6" stroke="#ffb300" stroke-width="1.4"/></g>`;
+  } else if (stage === "error") {
+    b += `<g transform="translate(80 152) scale(.8) translate(-100 -140)">${errIco}</g>`;
+  } else if (["idle", "sleep", "warmup", "scanning"].includes(stage)) {
+    // wydrukowane kartki czekają na tacy
+    b += `<path d="M44 168 H116 L119 175 H41Z" fill="#eceff1" stroke="#cfd8dc" stroke-width=".6"/><path d="M45 165.5 H115 L117.5 171 H42.5Z" fill="#fafafa" stroke="#cfd8dc" stroke-width=".6"/>`;
+  }
+  // zbiorniki atramentu / toner / kratka
+  const lv = (i) => {
+    const v = o.ink ? o.ink[i] : null;
+    if (v !== null && v !== undefined) return v;
+    return o.noInk ? 0.06 : o.lowInk ? 0.16 : [0.72, 0.58, 0.64, 0.5][i];
+  };
+  if (tanks) {
+    b += `<rect x="134" y="112" width="38" height="70" rx="4" fill="${s.body2}" stroke="${o.noInk ? "#ff7043" : s.line}" stroke-width="${o.noInk ? 1.6 : 0.6}">${o.noInk ? blink(".8s") : ""}</rect>`;
+    for (let i = 0; i < 4; i++) {
+      const x = 138.4 + i * 8.4, h = 48 * Math.max(0, Math.min(1, lv(i)));
+      b += `<circle cx="${f1(x + 3)}" cy="117" r="2.2" fill="${INK_COL[i]}" stroke="#eceff1" stroke-width=".5"/>` +
+        `<rect x="${f1(x)}" y="122" width="6" height="52" rx="2" fill="#cfd8dc" opacity=".35"/>` +
+        `<rect x="${f1(x + 0.5)}" y="${f1(173.5 - h)}" width="5" height="${f1(h)}" rx="1.5" fill="${INK_COL[i]}" opacity=".95"/>` +
+        `<rect x="${f1(x + 1)}" y="123" width="1.2" height="50" fill="#fff" opacity=".25"/>`;
+    }
+    if (o.lowInk && !o.noInk) b += `<g>${blink()}<circle cx="171" cy="112" r="5.5" fill="#ffb300"/><rect x="170" y="108" width="2" height="5" rx="1" fill="#fff"/><circle cx="171" cy="115.3" r="1.1" fill="#fff"/></g>`;
+  } else if (laser) {
+    const t = Math.max(0, Math.min(1, lv(0)));
+    b += `<rect x="134" y="112" width="38" height="70" rx="4" fill="none" stroke="${s.line}" stroke-width=".8"/>` +
+      `<rect x="139" y="166" width="28" height="7" rx="3.5" fill="#cfd8dc" opacity=".35"/><rect x="139" y="166" width="${f1(28 * t)}" height="7" rx="3.5" fill="${t < 0.15 ? "#ff7043" : "#455a64"}">${o.noInk || o.lowInk ? blink() : ""}</rect>`;
+  } else {
+    b += [0, 1, 2, 3, 4, 5].map((i) => `<rect x="138" y="${120 + i * 9}" width="30" height="3" rx="1.5" fill="${s.line}" opacity=".6"/>`).join("");
+  }
+  // nóżki
+  b += `<rect x="34" y="190" width="14" height="4" rx="1.5" fill="${s.feet}"/><rect x="152" y="190" width="14" height="4" rx="1.5" fill="${s.feet}"/>`;
+  // uśpienie
+  if (stage === "sleep") b += [0, 1, 2].map((i) => `<text x="150" y="52" font-family="Arial" font-weight="700" font-size="${10 + i * 2}" fill="#90a4ae" opacity="0">z` +
+    `<animate attributeName="opacity" values="0;.9;0" dur="3.6s" begin="${f2(i * 1.2)}s" repeatCount="indefinite"/>` +
+    `<animateTransform attributeName="transform" type="translate" values="0 0;14 -30" dur="3.6s" begin="${f2(i * 1.2)}s" repeatCount="indefinite"/></text>`).join("");
+  if (stage === "off") b += `<path d="M22 86 H178 V183 a7 7 0 0 1 -7 7 H29 a7 7 0 0 1 -7 -7Z" fill="#000" opacity=".22"/>`;
+  // drgania przy druku
+  const shake = run ? `<animateTransform attributeName="transform" type="translate" values="0 0;.25 0;-.25 0;0 0" dur=".22s" repeatCount="indefinite"/>` : "";
+  return wrapSvg(grads(s) + APP_DEFS +
+    `<linearGradient id="pimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset=".55" stop-color="#ba68c8"/><stop offset="1" stop-color="#ffb74d"/></linearGradient>`,
+    `<g transform="translate(100 125) scale(1.2) translate(-100 -126)"><g>${shake}${b}</g></g>`);
+}
 const APP_DEFS = `<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#546e7a"/><stop offset="1" stop-color="#263238"/></linearGradient>
 <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="frg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafdff"/><stop offset="1" stop-color="#d6ecf7"/></linearGradient>
@@ -1041,6 +1190,7 @@ class AnimatedLaundryCard extends HTMLElement {
     if (!config || !config.entity) throw new Error("animated-appliance-card: podaj 'entity' (stan pralki/suszarki)");
     this._config = { device: "washer", glass: true, show_steps: true, ...config };
     this._key = null;
+    this._pa = null;
     if (this._root) this._root.innerHTML = "";
     this._built = false;
     if (this._hass) this._update();
@@ -1056,7 +1206,7 @@ class AnimatedLaundryCard extends HTMLElement {
   _on(id) { const s = this._st(id); return !!s && ["on", "true", "1", "enabled", "yes"].includes(_norm(s.state)); }
   _style() {
     const c = this._config;
-    const def = { oven: "black", fridge: "silver" }[c.device] || "white";
+    const def = { oven: "black", fridge: "silver", printer: "black" }[c.device] || "white";
     const base = typeof c.style === "object" ? { ..._W, ...c.style } : { ..._W, ...(ALC_STYLES[String(c.style || def).toLowerCase()] || {}) };
     return { ...base, ...(c.colors || {}) };
   }
@@ -1069,6 +1219,7 @@ class AnimatedLaundryCard extends HTMLElement {
     if (dev === "vacuum") return m === "station" ? "station" : "dock";
     if (dev === "heat_pump" || dev === "ac") return "std";
     if (dev === "boiler") return ["system", "tank", "with_tank"].includes(m) ? "system" : "combi";
+    if (dev === "printer") return ["inkjet", "laser"].includes(m) ? m : "inktank";
     return { front: "front", front_eu: "front", eu: "front", top: "top_eu", top_eu: "top_eu", top_us: "top_us", us: dev === "dryer" ? "us" : "top_us", front_us: "front_us" }[m] || "front";
   }
   _build() {
@@ -1197,7 +1348,7 @@ class AnimatedLaundryCard extends HTMLElement {
     return { stage, mode: this._ovenMode(md?.state), modeObj: md };
   }
   _stage() {
-    const c = this._config, dev = ["dryer", "dishwasher", "fridge", "oven", "boiler", "heat_pump", "ac", "vacuum"].includes(c.device) ? c.device : "washer";
+    const c = this._config, dev = ["dryer", "dishwasher", "fridge", "oven", "boiler", "heat_pump", "ac", "vacuum", "printer"].includes(c.device) ? c.device : "washer";
     const main = this._st(c.entity);
     const unav = !main || ["unavailable", "unknown"].includes(_norm(main.state));
     const numOf = (id) => { const v = parseFloat(this._st(id)?.state); return isNaN(v) ? null : v; };
@@ -1217,6 +1368,28 @@ class AnimatedLaundryCard extends HTMLElement {
       const fan = /turbo|high|max|strong|powerful|5/.test(fm) ? 1 : /med|mid|3/.test(fm) ? 0.6 : /low|quiet|silent|min|1|2/.test(fm) ? 0.3 : 0.55;
       const swing = !!a.swing_mode && !/^off|stop|fixed/.test(_norm(a.swing_mode));
       return { dev, stage, fan, swing, fm: a.fan_mode, cur: numOf(c.temperature_entity) ?? a.current_temperature ?? null, target: a.temperature ?? a.target_temp_high ?? null };
+    }
+    if (dev === "printer") {
+      const g = (k) => this._pe(k), on = (k) => this._on(g(k));
+      const n = _norm(main?.state), msg = this._st(g("message")), m = msg ? _norm(msg.state) : "";
+      const ds = _norm(this._st(g("device_status"))?.state), t = n + " " + m;
+      const lv = this._inkIds().map((id) => { const v = parseFloat(this._st(id)?.state); return isNaN(v) ? null : Math.max(0, Math.min(1, v / 100)); });
+      const fl = { lowInk: on("low_ink"), noInk: on("no_ink"), lowPaper: on("low_paper"), outFull: on("output_full"), maint: on("maint") };
+      let stage;
+      if (unav) stage = "unavailable";
+      else if (/^(off|power_off|disconnected)$/.test(n)) stage = "off";
+      else if (on("jam") || /jam|zaci[eę]|stau|bourrage/.test(t)) stage = "jam";
+      else if (on("cover") || /cover_?open|pokryw|otwart|abdeckung|door_?open/.test(t)) stage = "cover";
+      else if (on("paper") || /no_?paper|out_?of_?paper|brak_?papier|kein_?papier|load_?paper|paper_?empty|media_?(empty|needed)|w[lł][oó][zż]_?papier/.test(t)) stage = "no_paper";
+      else if (fl.noInk || /no_?ink|ink_?empty|out_?of_?ink|brak_?atram|no_?toner|toner_?empty|replace_?(ink|toner)/.test(t)) stage = "no_ink";
+      else if (/^(cop(y|ying)|kopiow)/.test(m) || /^cop(y|ying)$/.test(n)) stage = "copying";
+      else if (/^(scan|skan)/.test(m) || /^scan(ning)?$/.test(n)) stage = "scanning";
+      else if (/^(printing|processing|busy)$/.test(n) || /^(print|druk|impress|receiv|odbier|przetw)/.test(m)) stage = "printing";
+      else if (n === "warmup" || /^(warm|rozgrz|czekaj|please_?wait|clean|czyszcz|init|start|uruchom)/.test(m)) stage = "warmup";
+      else if (/sleep|u[sś]pi|power_?sav|oszcz[eę]d|ruhe|veille|deep/.test(t)) stage = "sleep";
+      else if (n === "stopped" || ds === "down" || /error|fault|b[lł][aą]d|fehler|service/.test(t)) stage = "error";
+      else stage = "idle";
+      return { dev, stage, ink: lv.some((v) => v !== null) ? lv : null, ...fl };
     }
     if (dev === "vacuum") {
       if (unav) return { dev, stage: "unavailable" };
@@ -1323,6 +1496,53 @@ class AnimatedLaundryCard extends HTMLElement {
     if (dev === "dryer" && ["wash", "prewash", "soak", "heat", "rinse", "spin", "drain", "fill"].includes(stage)) stage = "dry";
     return { dev, stage };
   }
+  /** Encja drukarki: z konfiguracji (<klucz>_entity) albo znaleziona w tym samym urządzeniu (Brother, IPP...). */
+  _pe(k) {
+    const c = this._config;
+    return c[k + "_entity"] || (c.auto_entities !== false ? this._printerAuto()[k] : undefined);
+  }
+  _printerAuto() {
+    const H = this._hass, dev = H.entities?.[this._config.entity]?.device_id;
+    if (this._pa && this._pa.dev === dev) return this._pa.map;
+    const map = {};
+    if (dev) for (const e of Object.values(H.entities)) {
+      if (e.device_id !== dev || e.entity_id === this._config.entity) continue;
+      const id = e.entity_id, tk = e.translation_key || "", key = (tk + " " + id).toLowerCase();
+      const set = (k) => { if (!map[k]) map[k] = id; };
+      if (id.startsWith("binary_sensor.")) {
+        if (/jam|zaciecie/.test(key)) set("jam");
+        else if (/door_open|cover|pokrywa/.test(key)) set("cover");
+        else if (/no_paper|input_tray_empty|media_empty|brak_papieru|taca_wejsciowa_pusta/.test(key)) set("paper");
+        else if (/low_paper|niski_poziom_papieru/.test(key)) set("low_paper");
+        else if (/no_ink|no_toner|brak_atramentu|brak_tonera/.test(key)) set("no_ink");
+        else if (/low_ink|low_toner|niski_poziom_atramentu|niski_poziom_tonera/.test(key)) set("low_ink");
+        else if (/output_full|taca_wyjsciowa_pelna/.test(key)) set("output_full");
+        else if (/maint|service_requested|konserwac|serwis/.test(key)) set("maint");
+      } else if (id.startsWith("sensor.")) {
+        const st = H.states[id];
+        if (/page_counter|total_pages/.test(key)) set("pages");
+        else if (/color_pages|color_counter/.test(key)) set("color_pages");
+        else if (/bw_pages|bw_counter|b_w_counter/.test(key)) set("bw_pages");
+        else if (tk === "status") set("message");
+        else if (tk === "device_status" || /status_urzadzenia/.test(id)) set("device_status");
+        else if (st?.attributes?.unit_of_measurement === "%" && /ink|toner|atrament|tusz|marker|remaining|level|poziom/.test(key) && !/drum|beben|belt|fuser|waste|life/.test(key)) {
+          if (/black|czarn|schwarz/.test(key)) set("ink_black");
+          else if (/cyan|blekit|niebiesk/.test(key)) set("ink_cyan");
+          else if (/magenta|purpur/.test(key)) set("ink_magenta");
+          else if (/yellow|zolt|gelb/.test(key)) set("ink_yellow");
+        }
+      }
+    }
+    this._pa = { dev, map };
+    return map;
+  }
+  _inkIds() {
+    const c = this._config, ie = c.ink_entities;
+    if (c.toner_entity) return [c.toner_entity];
+    if (Array.isArray(ie)) return [0, 1, 2, 3].map((i) => ie[i]);
+    if (ie && typeof ie === "object") return ["black", "cyan", "magenta", "yellow"].map((k) => ie[k]);
+    return ["ink_black", "ink_cyan", "ink_magenta", "ink_yellow"].map((k) => this._pe(k));
+  }
   _rpm() {
     const s = this._st(this._config.spin_entity);
     const v = s ? parseFloat(s.state) : NaN;
@@ -1371,6 +1591,10 @@ class AnimatedLaundryCard extends HTMLElement {
       Object.assign(extra, { fan: info.fan, swing: info.swing, cur: info.cur != null ? Math.round(info.cur * 10) / 10 : null, target: info.target });
     }
     if (dev === "vacuum") Object.assign(extra, { battery: info.battery != null ? Math.round(info.battery / 5) * 5 : null, mop: info.mop });
+    if (dev === "printer") {
+      label = ["off", "unavailable", "sleep"].includes(stage) ? "" : this._t("d_" + (stage === "idle" ? "p_idle" : stage === "no_ink" && model === "laser" ? "no_toner" : stage));
+      Object.assign(extra, { ink: info.ink ? info.ink.map((v) => (v === null ? null : Math.round(v * 20) / 20)) : null, lowInk: info.lowInk, noInk: info.noInk || stage === "no_ink" });
+    }
     if (dev === "fridge") Object.assign(extra, { doorFridge: info.doorFridge, doorFreezer: info.doorFreezer, tFridge: this._fmtT(c.fridge_temp_entity), tFreezer: this._fmtT(c.freezer_temp_entity) });
     if (dev === "oven") {
       const cv = (st) => (st === "oven_cool" ? "cool" : st === "unavailable" ? "off" : st);
@@ -1392,10 +1616,11 @@ class AnimatedLaundryCard extends HTMLElement {
     }
     e.name.textContent = c.name || this._t(dev);
     const stKey = { dishwasher: { dry: "dish_dry", done: "dish_done", wash: "dish_wash", prewash: "dish_prewash" }, oven: {}, boiler: { idle: "b_idle", off: "b_off" }, heat_pump: { idle: "b_idle", off: "b_off" }, vacuum: { idle: "v_idle" }, ac: { off: "b_off" } }[dev]?.[stage] || stage;
-    e.st.textContent = this._t(stKey);
+    e.st.textContent = this._t(dev === "printer" && stage === "no_ink" && model === "laser" ? "no_toner" : stKey);
     e.st.style.color = accent;
     e.fill.style.background = accent;
-    const active = ACTIVE.includes(stage) || ["preheat", "cook", "oven_cool", "clean"].includes(stage) || (["boiler", "heat_pump", "ac", "vacuum"].includes(dev) && !["off", "unavailable"].includes(stage));
+    const active = ACTIVE.includes(stage) || ["preheat", "cook", "oven_cool", "clean"].includes(stage) || (["boiler", "heat_pump", "ac", "vacuum"].includes(dev) && !["off", "unavailable"].includes(stage)) ||
+      (dev === "printer" && ["printing", "scanning", "copying", "warmup"].includes(stage));
     const off = stage === "off" || stage === "unavailable";
 
     // program / tryb
@@ -1461,6 +1686,17 @@ class AnimatedLaundryCard extends HTMLElement {
       if (rm && stage === "cleaning" && !_NONE.includes(_norm(rm.state))) det.unshift(`📍 ${rm.state}`);
       const ar = this._st(c.area_entity);
       if (ar && parseFloat(ar.state) > 0) det.push(`🧹 ${this._t("cleaned")} ${Math.round(parseFloat(ar.state))} m²`);
+    } else if (dev === "printer") {
+      const num = (k) => { const v = parseFloat(this._st(this._pe(k))?.state); return isNaN(v) ? null : Math.round(v); };
+      const pages = num("pages"), col = num("color_pages"), bw = num("bw_pages");
+      if (pages !== null) det.push(`📄 ${pages} ${this._t("pages")}`);
+      if (c.show_color_pages && col !== null && bw !== null) det.push(`🎨 ${col} · ⚫ ${bw}`);
+      if (info.ink) det.push("🖋 " + (model === "laser" ? `toner ${Math.round((info.ink[0] ?? 0) * 100)}%`
+        : ["BK", "C", "M", "Y"].map((k, i) => (info.ink[i] == null ? null : `${k} ${Math.round(info.ink[i] * 100)}%`)).filter(Boolean).join(" ")));
+      if (info.lowInk && stage !== "no_ink") det.push(`⚠ ${this._t(model === "laser" ? "low_toner" : "low_ink")}`);
+      if (info.lowPaper && stage !== "no_paper") det.push(`📄 ${this._t("low_paper")}`);
+      if (info.outFull) det.push(`📥 ${this._t("output_full")}`);
+      if (info.maint) det.push(`🔧 ${this._t("maint")}`);
     } else if (dev === "fridge") {
       const tf = this._fmtT(c.fridge_temp_entity), tz = this._fmtT(c.freezer_temp_entity);
       if (tf !== null) det.push(`${this._t("fridge")} ${tf}°C`);
@@ -1507,7 +1743,9 @@ class AnimatedLaundryCard extends HTMLElement {
         if (!this._tick) this._tick = setInterval(() => this._hass && this._update(), 1000);
       } else {
         if (this._tick) { clearInterval(this._tick); this._tick = null; }
-        hint = stage === "done" ? (dev === "dishwasher" ? "take_out_dish" : dev === "oven" ? "food_ready" : "take_out")
+        hint = dev === "printer" ? ({ idle: info.lowInk ? (model === "laser" ? "hint_low_toner" : "hint_low_ink") : "p_hint", no_paper: "hint_paper", jam: "hint_jam",
+            no_ink: model === "laser" ? "hint_toner" : "hint_ink", cover: "hint_cover", sleep: "hint_sleep" }[stage] || (off ? "off_hint" : null))
+          : stage === "done" ? (dev === "dishwasher" ? "take_out_dish" : dev === "oven" ? "food_ready" : "take_out")
           : stage === "idle" && dev === "vacuum" ? "v_hint" : stage === "idle" && !["oven", "boiler", "heat_pump", "ac"].includes(dev) ? "idle_hint" : off && dev !== "fridge" ? "off_hint" : null;
         if (hint) { e.end.textContent = this._t(hint); e.end.classList.remove("hide"); } else e.end.classList.add("hide");
       }
@@ -1756,7 +1994,7 @@ if (!customElements.get("animated-appliance-card")) {
   window.customCards.push({
     type: "animated-appliance-card",
     name: "Animated Appliance Card (AGD)",
-    description: "Animowane AGD: pralka, suszarka, zmywarka, lodówka, piekarnik, piec gazowy, pompa ciepła, klimatyzacja, robot sprzątający – style marek, etapy na żywo",
+    description: "Animowane AGD: pralka, suszarka, zmywarka, lodówka, piekarnik, piec gazowy, pompa ciepła, klimatyzacja, robot sprzątający, drukarka – style marek, etapy na żywo",
     preview: true,
     documentationURL: "https://github.com/Webdroonix/ha-animated-appliance-card",
   });

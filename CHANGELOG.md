@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.7.0
+- Nowe urządzenie `device: printer` – drukarka / urządzenie wielofunkcyjne: drukowanie (głowica jeździ, kartka wychodzi i zadrukowuje się linijka po linijce), skanowanie (światło pod pokrywą), kopiowanie, przygotowanie, uśpienie, brak papieru, zacięcie, otwarta pokrywa, brak/mało atramentu.
+- Modele `inktank` (zbiorniki z przodu, domyślny), `inkjet`, `laser` (toner); style `brother`, `epson`, `hp`, `canon` (same kolory, bez logo).
+- Encje drukarki same się znajdują w tym samym urządzeniu (Brother, IPP); można je nadpisać `jam_entity`, `cover_entity`, `paper_entity`, `low_ink_entity`, `no_ink_entity`, `message_entity`, `pages_entity`, `ink_entities`, `toner_entity`…
+
 ## 3.6.2
 - Automatyczna walidacja HACS, odznaki i przycisk „Open in HACS” w README; przygotowanie do domyślnej listy HACS.
 

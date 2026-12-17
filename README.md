@@ -368,6 +368,20 @@ Pralka bez integracji? Wystarczy gniazdko z pomiarem mocy i sensor szablonowy (`
 
 ---
 
+## Drukarka (`device: printer`) – od 3.7.0
+
+![Drukarka](images/drukarka.png)
+
+```yaml
+type: custom:animated-appliance-card
+device: printer
+entity: sensor.dcp_t510w_status_drukarki   # stan drukarki (Brother / IPP)
+style: brother          # brother | epson | hp | canon | black | white
+model: inktank          # inktank | inkjet | laser
+```
+
+Pozostałe encje (zacięcie, brak papieru, pokrywa, atrament, licznik stron, komunikat z wyświetlacza) karta znajduje sama w tym samym urządzeniu. Można je podać ręcznie: `jam_entity`, `cover_entity`, `paper_entity`, `low_paper_entity`, `low_ink_entity`, `no_ink_entity`, `message_entity`, `pages_entity`, `ink_entities: {black, cyan, magenta, yellow}`, `toner_entity`. `show_color_pages: true` pokazuje strony kolorowe / czarno-białe. `auto_entities: false` wyłącza szukanie.
+
 ## English
 
 ![English](images/english.png)
